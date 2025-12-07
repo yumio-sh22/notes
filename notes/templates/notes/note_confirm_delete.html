@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление заметки</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; text-align: center; }
+        .warning { background: #fff3cd; border: 1px solid #ffeaa7; padding: 20px; border-radius: 8px; margin: 30px 0; }
+        .actions { display: flex; gap: 10px; justify-content: center; }
+    </style>
+</head>
+<body>
+    <h1>🗑️ Удаление заметки</h1>
+    
+    <div class="warning">
+        <h2>Вы уверены, что хотите удалить заметку?</h2>
+        <h3>"{{ note.title }}"</h3>
+        <p>Это действие нельзя отменить!</p>
+    </div>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'note_list' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</body>
+</html>

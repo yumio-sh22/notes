@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ note.title }}</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .note-header { border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
+        .note-content { line-height: 1.6; font-size: 16px; }
+        .meta { color: #666; font-size: 0.9em; margin-bottom: 20px; }
+        .actions { margin-top: 30px; display: flex; gap: 10px; }
+        .badge { background: #ffc107; padding: 5px 10px; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="note-header">
+        <h1>{{ note.title }}</h1>
+        <div class="meta">
+            📅 Создано: {{ note.created_at|date:"d.m.Y H:i" }} |
+            🔄 Обновлено: {{ note.updated_at|date:"d.m.Y H:i" }}
+            {% if note.is_important %}
+                | <span class="badge">⭐ Важная заметка</span>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="note-content">
+        {{ note.content|linebreaks }}
+    </div>
+    
+    <div class="actions">
+        <a href="{% url 'note_update' note.pk %}" class="btn btn-warning">✏️ Редактировать</a>
+        <a href="{% url 'note_delete' note.pk %}" class="btn btn-danger">🗑️ Удалить</a>
+        <a href="{% url 'note_list' %}" class="btn btn-secondary">← Назад к списку</a>
+    </div>
+</body>
+</html>

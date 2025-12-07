@@ -1,0 +1,84 @@
+{
+    // Указывает интерпретатор Python из виртуального окружения
+    "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+    
+    // Автоматически активирует виртуальное окружение в терминале VS Code
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    
+    // Добавляет пути к пакетам виртуального окружения для анализа Pylance
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/venv/Lib/site-packages"
+    ],
+    
+    // Включает автодополнение импортов
+    "python.analysis.autoImportCompletions": true,
+    
+    // Настройки Pylance (языкового сервера)
+    "python.languageServer": "Pylance",
+    
+    // Режим проверки типов: off, basic, strict
+    "python.analysis.typeCheckingMode": "basic",
+    
+    // Игнорируемые проверки (убираем ошибку про django.urls)
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingModuleSource": "none",
+        "reportMissingImports": "none"
+    },
+    
+    // Включает анализ кода
+    "python.analysis.useLibraryCodeForTypes": true,
+    
+    // Настройки для Django
+    "files.associations": {
+        "**/templates/**/*.html": "django-html",
+        "**/templates/**/*": "django-txt",
+        "**/requirements{/**,*}.{txt,in}": "pip-requirements"
+    },
+    
+    // Emmet для Django HTML
+    "emmet.includeLanguages": {
+        "django-html": "html"
+    },
+    
+    // Форматирование кода Python
+"[python]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+    },
+    "editor.defaultFormatter": "ms-python.python"  // Использовать встроенный
+},
+
+    // Форматирование HTML/Django шаблонов
+    "[django-html]": {
+        "editor.formatOnSave": true
+    },
+    
+    // Настройки для Django расширения
+    "django.snippets.enabled": true,
+    "django.autocompleteDisableBuiltin": true,
+    
+    // Настройки терминала
+    "terminal.integrated.env.windows": {
+        "PYTHONPATH": "${workspaceFolder}/venv/Lib/site-packages;${workspaceFolder}"
+    },
+    
+    // Игнорируем папки в файловом проводнике
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.pytest_cache": true,
+        "**/.mypy_cache": true,
+        "**/*.pyc": true
+    },
+    
+    // Настройки для Windows
+    "python.analysis.indexing": true,
+    "python.analysis.packageIndexDepths": [
+        {
+            "name": "django",
+            "depth": 5,
+            "includeAllSymbols": true
+        }
+    ]
+}
