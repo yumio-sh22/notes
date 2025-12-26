@@ -2,36 +2,426 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ note.title }}</title>
     <style>
-        body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }
-        .note-header { border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
-        .note-content { line-height: 1.6; font-size: 16px; }
-        .meta { color: #666; font-size: 0.9em; margin-bottom: 20px; }
-        .actions { margin-top: 30px; display: flex; gap: 10px; }
-        .badge { background: #ffc107; padding: 5px 10px; border-radius: 12px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 0;
+        }
+        
+        .note-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .note-card.important {
+            border-left: 5px solid #ffc107;
+            background: linear-gradient(135deg, #fff9e6, #fff);
+        }
+        
+        .note-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .date-info {
+            display: flex;
+            gap: 25px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .date-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .importance-badge {
+            background: linear-gradient(135deg, #fde082, #ffc107);
+            color: #333;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(255, 193, 7, 0.2);
+        }
+        
+        .note-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #2c3e50;
+            margin: 30px 0;
+            padding: 20px 0;
+        }
+        
+        .note-content p {
+            margin-bottom: 1.2em;
+        }
+        
+        .note-content ul, .note-content ol {
+            margin-left: 20px;
+            margin-bottom: 1.2em;
+        }
+        
+        .note-content li {
+            margin-bottom: 0.5em;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4776E6, #8E54E9);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f46b45, #eea849);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #8e9eab, #eef2f3);
+            color: #333;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: #6c757d;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-link a:hover {
+            color: #2c3e50;
+            background: rgba(0,0,0,0.05);
+        }
+        
+        .content-stats {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-around;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .note-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .date-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .note-card {
+                padding: 20px;
+            }
+            
+            .note-content {
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="note-header">
-        <h1>{{ note.title }}</h1>
-        <div class="meta">
-            📅 Создано: {{ note.created_at|date:"d.m.Y H:i" }} |
-            🔄 Обновлено: {{ note.updated_at|date:"d.m.Y H:i" }}
-            {% if note.is_important %}
-                | <span class="badge">⭐ Важная заметка</span>
+    <div class="container">
+        <!-- Сообщения -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message" style="
+                    padding: 15px 25px;
+                    border-radius: 10px;
+                    margin-bottom: 20px;
+                    font-weight: 500;
+                    background: {% if message.tags == 'success' %}#d4edda{% else %}#f8d7da{% endif %};
+                    color: {% if message.tags == 'success' %}#155724{% else %}#721c24{% endif %};
+                    border: 1px solid {% if message.tags == 'success' %}#c3e6cb{% else %}#f5c6cb{% endif %};
+                ">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <!-- Шапка -->
+        <div class="header">
+            <h1>
+                {% if note.is_important %}⭐ {% endif %}
+                {{ note.title }}
+            </h1>
+            <a href="{% url 'note_list' %}" class="btn btn-secondary">
+                ← Назад к списку
+            </a>
+        </div>
+        
+        <!-- Карточка заметки -->
+        <div class="note-card {% if note.is_important %}important{% endif %}">
+            <!-- Метаданные -->
+            <div class="note-meta">
+                <div class="date-info">
+                    <div class="date-item">
+                        📅 Создано: {{ note.created_at|date:"d.m.Y H:i" }}
+                    </div>
+                    <div class="date-item">
+                        🔄 Обновлено: {{ note.updated_at|date:"d.m.Y H:i" }}
+                    </div>
+                </div>
+                
+                {% if note.is_important %}
+                    <div class="importance-badge">
+                        ⭐ Важная заметка
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Содержимое заметки -->
+            <div class="note-content">
+                {{ note.content|linebreaks }}
+            </div>
+            
+            <!-- Статистика по содержимому -->
+            <div class="content-stats">
+                <div class="stat-item">
+                    📝 Символов: {{ note.content|length }}
+                </div>
+                <div class="stat-item">
+                    📄 Слов: {{ note.content|wordcount }}
+                </div>
+            </div>
+            
+            <!-- Кнопки действий -->
+            <div class="form-actions">
+                <a href="{% url 'note_update' note.pk %}" class="btn btn-warning">
+                    ✏️ Редактировать
+                </a>
+                
+                <!-- Форма для переключения важности -->
+                <form method="POST" action="{% url 'toggle_importance' note.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">
+                        {% if note.is_important %}
+                            🤍 Убрать из важных
+                        {% else %}
+                            ❤️ Сделать важной
+                        {% endif %}
+                    </button>
+                </form>
+                
+                <a href="{% url 'note_delete' note.pk %}" class="btn btn-danger">
+                    🗑️ Удалить
+                </a>
+                
+                <a href="{% url 'note_list' %}" class="btn btn-secondary">
+                    ← Назад к списку
+                </a>
+            </div>
+        </div>
+        
+        <!-- Дополнительные ссылки -->
+        <div class="back-link">
+            {% if note.created_at|date:"Ymd" != note.updated_at|date:"Ymd" %}
+                <div style="color: #666; margin-bottom: 10px; font-size: 0.9rem;">
+                    📌 Заметка была отредактирована
+                </div>
             {% endif %}
         </div>
     </div>
-    
-    <div class="note-content">
-        {{ note.content|linebreaks }}
-    </div>
-    
-    <div class="actions">
-        <a href="{% url 'note_update' note.pk %}" class="btn btn-warning">✏️ Редактировать</a>
-        <a href="{% url 'note_delete' note.pk %}" class="btn btn-danger">🗑️ Удалить</a>
-        <a href="{% url 'note_list' %}" class="btn btn-secondary">← Назад к списку</a>
-    </div>
+
+    <script>
+        // Подтверждение удаления
+        document.querySelectorAll('.btn-danger').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!confirm('Вы уверены, что хотите удалить заметку «{{ note.title }}»?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+        
+        // Подсветка кода (если есть)
+        document.querySelectorAll('pre code').forEach((block) => {
+            // Простая подсветка - можно подключить highlight.js при необходимости
+            block.style.backgroundColor = '#f8f9fa';
+            block.style.padding = '15px';
+            block.style.borderRadius = '8px';
+            block.style.display = 'block';
+            block.style.overflowX = 'auto';
+            block.style.fontFamily = 'monospace';
+        });
+        
+        // Плавное появление содержимого
+        document.addEventListener('DOMContentLoaded', function() {
+            const noteCard = document.querySelector('.note-card');
+            if (noteCard) {
+                noteCard.style.opacity = '0';
+                noteCard.style.transform = 'translateY(20px)';
+                noteCard.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    noteCard.style.opacity = '1';
+                    noteCard.style.transform = 'translateY(0)';
+                }, 100);
+            }
+            
+            // Автоматическое форматирование ссылок
+            const noteContent = document.querySelector('.note-content');
+            if (noteContent) {
+                const links = noteContent.querySelectorAll('a');
+                links.forEach(link => {
+                    if (!link.style.color && !link.classList.contains('btn')) {
+                        link.style.color = '#4776E6';
+                        link.style.textDecoration = 'underline';
+                        link.style.fontWeight = '500';
+                        link.target = '_blank';
+                    }
+                });
+            }
+        });
+        
+        // Копирование содержимого (дополнительная функция)
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+C или Cmd+C для быстрого копирования всего текста
+            if ((e.ctrlKey || e.metaKey) && e.key === 'c') {
+                const selection = window.getSelection();
+                if (selection.toString().length === 0) {
+                    // Если ничего не выделено, скопировать весь текст заметки
+                    navigator.clipboard.writeText(`{{ note.title }}\n\n{{ note.content }}`)
+                        .then(() => {
+                            console.log('Заметка скопирована в буфер обмена');
+                        });
+                }
+            }
+        });
+    </script>
 </body>
 </html>

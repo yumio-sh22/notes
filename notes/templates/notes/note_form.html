@@ -5,81 +5,391 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], textarea { 
-            width: 100%; 
-            padding: 10px; 
-            border: 1px solid #ddd; 
-            border-radius: 4px; 
+        * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        textarea { min-height: 200px; }
-        .checkbox { display: flex; align-items: center; }
-        .checkbox input { margin-right: 10px; }
-        .btn { 
-            padding: 10px 20px; 
-            border: none; 
-            border-radius: 4px; 
-            cursor: pointer; 
-            text-decoration: none; 
-            display: inline-block; 
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
         }
-        .btn-success { background-color: #28a745; color: white; }
-        .btn-secondary { background-color: #6c757d; color: white; }
-        .errorlist { color: red; }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4776E6;
+            box-shadow: 0 0 0 3px rgba(71, 118, 230, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 250px;
+            resize: vertical;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .checkbox-container input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            accent-color: #ffc107;
+        }
+        
+        .checkbox-container label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #495057;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #8e9eab, #eef2f3);
+            color: #333;
+        }
+        
+        .message {
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .errorlist {
+            color: #dc3545;
+            margin-top: 8px;
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .errorlist li {
+            margin-bottom: 5px;
+        }
+        
+        .char-count {
+            text-align: right;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .char-count.warning {
+            color: #fd7e14;
+        }
+        
+        .char-count.danger {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 <body>
-    <h1>{{ title }}</h1>
-    
-    <!-- Сообщения об ошибках/успехе -->
-    {% if messages %}
-        {% for message in messages %}
-            <div style="background: {% if message.tags == 'error' %}#f8d7da{% else %}#d4edda{% endif %}; 
-                        padding: 10px; 
-                        margin-bottom: 20px; 
-                        border-radius: 4px;">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endif %}
-    
-    <form method="POST">
-        {% csrf_token %}
+    <div class="container">
+        <!-- Сообщения -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
         
-        <div class="form-group">
-            <label for="id_title">Заголовок:</label>
-            {{ form.title }}
-            {% if form.title.errors %}
-                <ul class="errorlist">
-                    {% for error in form.title.errors %}
-                        <li>{{ error }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
+        <!-- Шапка -->
+        <div class="header">
+            <h1>
+                {% if form.instance.pk %}
+                    ✏️ Редактирование заметки
+                {% else %}
+                    📝 Создание новой заметки
+                {% endif %}
+            </h1>
+            <a href="{% url 'note_list' %}" class="btn btn-secondary">
+                ← Назад к списку
+            </a>
         </div>
         
-        <div class="form-group">
-            <label for="id_content">Содержание:</label>
-            {{ form.content }}
-            {% if form.content.errors %}
-                <ul class="errorlist">
-                    {% for error in form.content.errors %}
-                        <li>{{ error }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
+        <!-- Форма -->
+        <div class="form-card">
+            <form method="POST" id="note-form">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="id_title">Заголовок:</label>
+                    <input type="text" 
+                           name="title" 
+                           id="id_title" 
+                           class="form-control" 
+                           placeholder="Введите заголовок..." 
+                           value="{{ form.title.value|default:'' }}" 
+                           maxlength="200" 
+                           required>
+                    {% if form.title.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.title.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_content">Содержание:</label>
+                    <textarea name="content" 
+                              id="id_content" 
+                              class="form-control" 
+                              placeholder="Введите текст заметки..." 
+                              rows="10" 
+                              required>{{ form.content.value|default:'' }}</textarea>
+                    {% if form.content.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.content.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                    <div id="char-count" class="char-count">
+                        0 / 10000 символов
+                    </div>
+                </div>
+                
+                <div class="checkbox-container">
+                    <input type="checkbox" 
+                           name="is_important" 
+                           id="id_is_important" 
+                           {% if form.is_important.value %}checked{% endif %}>
+                    <label for="id_is_important">⭐ Важная заметка</label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">
+                        {% if form.instance.pk %}
+                            💾 Сохранить изменения
+                        {% else %}
+                            📌 Создать заметку
+                        {% endif %}
+                    </button>
+                    <a href="{% url 'note_list' %}" class="btn btn-secondary">
+                        ✕ Отмена
+                    </a>
+                </div>
+            </form>
         </div>
+    </div>
+
+    <script>
+        // Подсчет символов в поле содержания
+        const contentTextarea = document.getElementById('id_content');
+        const charCount = document.getElementById('char-count');
         
-        <div class="form-group checkbox">
-            {{ form.is_important }}
-            <label for="id_is_important">{{ form.is_important.label }}</label>
-        </div>
+        if (contentTextarea && charCount) {
+            function updateCharCount() {
+                const length = contentTextarea.value.length;
+                charCount.textContent = `${length} / 10000 символов`;
+                
+                // Сброс классов
+                charCount.className = 'char-count';
+                
+                // Добавление класса в зависимости от количества символов
+                if (length > 9500) {
+                    charCount.classList.add('danger');
+                } else if (length > 8000) {
+                    charCount.classList.add('warning');
+                }
+            }
+            
+            contentTextarea.addEventListener('input', updateCharCount);
+            updateCharCount(); // Инициализация при загрузке
+        }
         
-        <button type="submit" class="btn btn-success">{{ submit_text }}</button>
-        <a href="{% url 'note_list' %}" class="btn btn-secondary">Отмена</a>
-    </form>
+        // Автофокус на поле заголовка при создании новой заметки
+        {% if not form.instance.pk %}
+        document.addEventListener('DOMContentLoaded', function() {
+            const titleInput = document.getElementById('id_title');
+            if (titleInput) {
+                titleInput.focus();
+                titleInput.placeholder = "Например: Список покупок или Идеи для проекта";
+            }
+            
+            const contentInput = document.getElementById('id_content');
+            if (contentInput) {
+                contentInput.placeholder = "Опишите вашу заметку здесь. Вы можете использовать форматирование, списки и т.д.";
+            }
+        });
+        {% endif %}
+        
+        // Подтверждение при перезагрузке страницы с введенными данными
+        window.addEventListener('beforeunload', function(e) {
+            const titleInput = document.getElementById('id_title');
+            const contentInput = document.getElementById('id_content');
+            
+            if ((titleInput && titleInput.value.trim() !== '') || 
+                (contentInput && contentInput.value.trim() !== '')) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+        
+        // Обработка отправки формы
+        document.getElementById('note-form').addEventListener('submit', function(e) {
+            const titleInput = document.getElementById('id_title');
+            const contentInput = document.getElementById('id_content');
+            
+            // Простая валидация
+            if (titleInput && titleInput.value.trim() === '') {
+                e.preventDefault();
+                alert('Пожалуйста, введите заголовок заметки');
+                titleInput.focus();
+                return false;
+            }
+            
+            if (contentInput && contentInput.value.trim() === '') {
+                e.preventDefault();
+                alert('Пожалуйста, введите содержание заметки');
+                contentInput.focus();
+                return false;
+            }
+            
+            // Показать индикатор загрузки (опционально)
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span>⏳ Сохранение...</span>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 3000);
+        });
+    </script>
 </body>
 </html>

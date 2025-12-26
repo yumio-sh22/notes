@@ -2,28 +2,318 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Удаление заметки</title>
     <style>
-        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; text-align: center; }
-        .warning { background: #fff3cd; border: 1px solid #ffeaa7; padding: 20px; border-radius: 8px; margin: 30px 0; }
-        .actions { display: flex; gap: 10px; justify-content: center; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px 15px 0 0;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 0 0 15px 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #ffc107;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .warning-box::before {
+            content: '⚠️';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2.5rem;
+            opacity: 0.2;
+        }
+        
+        .warning-box h2 {
+            color: #856404;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        
+        .note-preview {
+            background: white;
+            border: 2px solid #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .note-preview h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .note-meta {
+            color: #6c757d;
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .danger-text {
+            color: #dc3545;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(220, 53, 69, 0.1);
+            border-radius: 8px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #8e9eab, #eef2f3);
+            color: #333;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: #6c757d;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .back-link a:hover {
+            color: #2c3e50;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content-card {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .warning-box {
+                padding: 20px;
+            }
+            
+            .warning-box h2 {
+                font-size: 1.3rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <h1>🗑️ Удаление заметки</h1>
-    
-    <div class="warning">
-        <h2>Вы уверены, что хотите удалить заметку?</h2>
-        <h3>"{{ note.title }}"</h3>
-        <p>Это действие нельзя отменить!</p>
-    </div>
-    
-    <form method="POST">
-        {% csrf_token %}
-        <div class="actions">
-            <button type="submit" class="btn btn-danger">Да, удалить</button>
-            <a href="{% url 'note_list' %}" class="btn btn-secondary">Отмена</a>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <h1>🗑️ Удаление заметки</h1>
         </div>
-    </form>
+        
+        <!-- Основное содержимое -->
+        <div class="content-card">
+            <!-- Предупреждение -->
+            <div class="warning-box">
+                <h2>Вы уверены, что хотите удалить эту заметку?</h2>
+                
+                <!-- Предпросмотр заметки -->
+                <div class="note-preview">
+                    <h3>{{ note.title }}</h3>
+                    
+                    {% if note.content|length > 150 %}
+                        <div style="color: #555; line-height: 1.6;">
+                            {{ note.content|truncatechars:150 }}...
+                        </div>
+                    {% else %}
+                        <div style="color: #555; line-height: 1.6;">
+                            {{ note.content }}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="note-meta">
+                        <span>📅 Создано: {{ note.created_at|date:"d.m.Y H:i" }}</span>
+                        {% if note.is_important %}
+                            <span style="color: #ffc107;">⭐ Важная</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="danger-text">
+                    ⚠️ Внимание: это действие нельзя отменить!
+                </div>
+            </div>
+            
+            <!-- Форма удаления -->
+            <form method="POST">
+                {% csrf_token %}
+                <div class="actions">
+                    <button type="submit" class="btn btn-danger">
+                        🗑️ Да, удалить навсегда
+                    </button>
+                    <a href="{% url 'note_list' %}" class="btn btn-secondary">
+                        ✕ Отмена
+                    </a>
+                </div>
+            </form>
+            
+            <!-- Ссылка назад -->
+            <div class="back-link">
+                <a href="{% url 'note_detail' note.pk %}">
+                    ← Вернуться к просмотру заметки
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Предотвращение случайной отправки формы
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const confirmDelete = confirm('Вы точно хотите удалить заметку «{{ note.title }}»? Это действие необратимо!');
+            
+            if (!confirmDelete) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Показать индикатор загрузки
+            const deleteBtn = this.querySelector('.btn-danger');
+            const originalText = deleteBtn.innerHTML;
+            deleteBtn.innerHTML = '<span>⏳ Удаление...</span>';
+            deleteBtn.disabled = true;
+            
+            // Если пользователь передумает и отменит в браузере
+            window.onbeforeunload = null;
+        });
+        
+        // Предупреждение при попытке уйти со страницы
+        window.addEventListener('beforeunload', function(e) {
+            e.preventDefault();
+            e.returnValue = '';
+        });
+        
+        // Отмена предупреждения при нажатии на отмену
+        document.querySelector('.btn-secondary').addEventListener('click', function() {
+            window.onbeforeunload = null;
+        });
+        
+        // Анимация появления
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            container.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            
+            setTimeout(() => {
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
 </body>
 </html>
